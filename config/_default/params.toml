@@ -94,7 +94,7 @@ collection_navigation = false
   name = "wlanxww"
   email = "xueweiwujxw@outlook.com"
   link = "https://wlanxww.com"
-  avatar = "/images/workbench/avatar.webp"
+  avatar = "images/workbench/avatar.webp"
 
 [navigation]
   reverse = false
@@ -108,7 +108,7 @@ collection_navigation = false
   # Windows v8-10 tile color
   # FixIt 0.2.12 | CHANGED Android browser theme color
 no_favicon = false
-  svg_favicon = "/images/workbench/chip.svg"
+  svg_favicon = ""
   tile_color = "#101c3b"
 pwa = true
   name = "Wlanxww的博客"
@@ -163,7 +163,7 @@ absolute_url = false
 
   [header.title]
     # URL of the LOGO
-    logo = "/images/workbench/chip.svg"
+    logo = "images/workbench/chip.svg"
     # title name
     name = "Wlanxww的博客"
     # you can add extra information before the name (HTML format is supported), such as icons
@@ -456,7 +456,7 @@ page_views = true
     # Publisher info
     [seo.publisher]
       name = "wlanxww"
-          logo_url = "/android-chrome-512x512.png"
+          logo_url = "android-chrome-512x512.png"
 
 [analytics]
   enable = false
