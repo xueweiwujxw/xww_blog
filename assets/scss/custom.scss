@@ -1,4 +1,5 @@
 @use "variables" as *;
+@use "workbench";
 
 #aside-sakana {
   display: block;
@@ -20,4 +21,201 @@
 .sakana-widget .sakana-item {
   margin-top: 1rem;
   margin-bottom: 1rem;
+}
+
+// Original pixel lettering for the name and year numerals only.
+@font-face {
+  font-family: "Workbench";
+  src: url("../fonts/workbench.woff") format("woff");
+  font-display: swap;
+}
+
+:root {
+  --accent: light-dark(#006e7b, #67ead8);
+  --title-ink: light-dark(#13274c, #fff7e0);
+}
+
+header {
+  border-block-end: 1px solid var(--fi-global-border-color);
+  .header-title .header-title-link { gap: .6rem; }
+  .header-title-text { letter-spacing: .02em; }
+  .header-title .logo { border-radius: 0; }
+}
+
+#header-desktop .header-wrapper {
+  max-width: 98rem;
+  margin-inline: auto;
+  padding-inline-end: max(4%, 2rem);
+
+  &[data-github-corner="start"] { padding-inline-start: max(4%, 3.5rem); }
+}
+
+:is(a, button, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.feed-head {
+  position: relative;
+  margin-top: clamp(1.5rem, 3vw, 3rem);
+  padding-bottom: .85rem;
+  border-block-end: 1px solid var(--fi-global-border-color);
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    margin: 0;
+    font-size: 1.3rem;
+    line-height: 2.5rem;
+    color: var(--title-ink);
+  }
+}
+
+.writing-calendar {
+  .contribution-graph .contribution-cell {
+    @for $n from 1 through 4 {
+      &[data-level="#{$n}"] {
+        background-color: color-mix(in srgb, var(--accent) #{30% + $n * 17%}, var(--fi-global-background-color));
+      }
+    }
+  }
+
+  summary {
+    position: absolute;
+    top: 0;
+    inset-inline-end: 0;
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    cursor: pointer;
+    list-style: none;
+    min-height: 2.5rem;
+    font-size: .9rem;
+    color: var(--fi-global-font-secondary-color);
+
+    &::after {
+      content: "";
+      width: .4rem;
+      height: .4rem;
+      margin: -.15rem .2rem 0;
+      border: solid currentColor;
+      border-width: 0 2px 2px 0;
+      rotate: 45deg;
+    }
+
+    &:hover { color: var(--accent); }
+  }
+
+  &[open] summary {
+    color: var(--accent);
+    &::after { rotate: 225deg; margin-top: .2rem; }
+  }
+}
+
+// Leave all post markup and optional cover images to FixIt.
+.home.posts[data-posts-columns="1"] .home-posts {
+  gap: 0;
+
+  article.summary {
+    border: 0;
+    border-bottom: 1px solid var(--fi-global-border-color);
+    border-radius: 0;
+    background: none;
+    padding: clamp(1.3rem, 2.3vw, 2rem) 0;
+
+    .summary-media { margin: 0 0 1rem; }
+    .single-title {
+      font-size: clamp(1.22rem, 2vw, 1.5rem);
+      padding-top: 0;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    .post-meta { font-size: .86rem; }
+    .content {
+      margin-block: .9rem;
+      line-height: 1.85;
+      overflow-wrap: anywhere;
+    }
+
+    .read-more {
+      color: var(--fi-single-link-color);
+      font-weight: 600;
+
+      &::after { content: " →"; }
+      &:hover { color: var(--fi-single-link-hover-color); }
+    }
+  }
+}
+
+.archive .group-title {
+  font: 400 1.35rem/1.6 "Workbench", var(--fi-global-font-family);
+  color: var(--accent);
+}
+
+.archive .archive-title, .page.single > .single-title {
+  color: var(--title-ink);
+}
+
+.page.single > .single-title { line-height: 1.45; }
+.page.single > .content {
+  line-height: 1.85;
+  h2 { color: var(--title-ink); }
+  :is(h2, h3) .header-mark::before { color: var(--accent); }
+  blockquote { border-inline-start-color: var(--accent); }
+}
+
+@media (max-width: 400px) {
+  #header-mobile .header-title-text { font-size: .94rem; }
+  #header-mobile .header-title .header-title-link { gap: .38rem; }
+}
+
+// Keep all five menu labels reachable on smaller tablets.
+@media (min-width: 680px) and (max-width: 899px) {
+  #header-desktop .header-wrapper {
+    padding-inline-end: .5rem;
+    .nav-main .menu-link i, .search-trigger kbd { display: none; }
+    .menu > .menu-item:not(.delimiter) { padding-inline: .375rem; }
+    .search-trigger { padding-inline: .5rem; }
+  }
+}
+
+// About page. Keep the author text in Markdown and use the site's own avatar.
+.page.special:has(.about-identity) {
+  .single-title { text-align: start; }
+  .content { margin-top: 1rem; }
+  .content h2 { font-size: 1.2rem; }
+  .content strong { color: var(--title-ink); }
+}
+
+.single .content .about-identity {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 1.75rem);
+  margin-block: 1.25rem 1.75rem;
+
+  img {
+    width: clamp(4.5rem, 19vw, 6.5rem);
+    height: auto;
+    margin: 0;
+    border-radius: 4px;
+    box-shadow: 4px 4px var(--accent);
+  }
+
+  strong {
+    display: block;
+    margin-bottom: .5rem;
+    font: 400 clamp(1.9rem, 8vw, 3rem)/1.1 "Workbench", monospace;
+  }
+
+  a {
+    font-size: .9rem;
+    white-space: nowrap;
+    + a { margin-inline-start: 1rem; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-contributions { display: none; }
 }
