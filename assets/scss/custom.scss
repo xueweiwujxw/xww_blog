@@ -180,3 +180,42 @@ header {
     .search-trigger { padding-inline: .5rem; }
   }
 }
+
+// About page. Keep the author text in Markdown and use the site's own avatar.
+.page.special:has(.about-identity) {
+  .single-title { text-align: start; }
+  .content { margin-top: 1rem; }
+  .content h2 { font-size: 1.2rem; }
+  .content strong { color: var(--title-ink); }
+}
+
+.single .content .about-identity {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 1.75rem);
+  margin-block: 1.25rem 1.75rem;
+
+  img {
+    width: clamp(4.5rem, 19vw, 6.5rem);
+    height: auto;
+    margin: 0;
+    border-radius: 4px;
+    box-shadow: 4px 4px var(--accent);
+  }
+
+  strong {
+    display: block;
+    margin-bottom: .5rem;
+    font: 400 clamp(1.9rem, 8vw, 3rem)/1.1 "Workbench", monospace;
+  }
+
+  a {
+    font-size: .9rem;
+    white-space: nowrap;
+    + a { margin-inline-start: 1rem; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-contributions { display: none; }
+}
