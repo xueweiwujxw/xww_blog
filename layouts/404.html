@@ -1,0 +1,14 @@
+{{- define "title" -}}
+  404 {{ T "pageNotFound" }}
+  {{- if .Site.Params.with_site_title }} {{ .Site.Params.title_delimiter }} {{ .Site.Title }}{{- end -}}
+{{- end -}}
+
+{{- define "content" -}}
+  <div class="workbench lost-signal">
+    <div class="bench-copy">
+      <h1 class="bench-name">404</h1>
+      <p class="bench-subtitle">{{ T "pageNotFoundText" }}</p>
+      <a href="{{ .Site.Home.RelPermalink }}">← {{ T "back" }}{{ T "home" }}</a>
+    </div>
+  </div>
+{{- end -}}

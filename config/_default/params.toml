@@ -54,11 +54,47 @@ instant_page = false
 collection_list = false
 collection_navigation = false
 
+# Shared by FixIt's built-in layouts, widgets, and syntax highlighting.
+[appearance]
+  global_border_radius = "4px"
+  global_background_color = "#f7f9fc"
+  global_background_color_dark = "#080f24"
+  global_font_color = "#192b45"
+  global_font_color_dark = "#dde7f7"
+  global_font_secondary_color = "#55677f"
+  global_font_secondary_color_dark = "#9baecb"
+  global_link_color = "#132749"
+  global_link_color_dark = "#eef3ff"
+  global_link_hover_color = "#006e7b"
+  global_link_hover_color_dark = "#67ead8"
+  global_border_color = "#d5e0ee"
+  global_border_color_dark = "#263854"
+  header_background_color = "#f7f9fc"
+  header_background_color_dark = "#080f24"
+  header_title_font_size = "1.125rem"
+  menu_active_color = "#006e7b"
+  menu_active_color_dark = "#68e3d7"
+  search_background_color = "#edf3fa"
+  search_background_color_dark = "#101d36"
+  single_link_color = "#096682"
+  single_link_color_dark = "#6bdeea"
+  single_link_hover_color = "#a44912"
+  single_link_hover_color_dark = "#ffcb69"
+  code_color = "#193357"
+  code_color_dark = "#dceaff"
+  code_header_background_color = "#dee8f4"
+  code_header_background_color_dark = "#18294a"
+  code_background_color = "#eef3fa"
+  code_background_color_dark = "#101c36"
+  github_corner_fill = "#162853"
+  github_corner_fill_dark = "#ffcd68"
+  github_corner_color_dark = "#0a1633"
+
 [author]
   name = "wlanxww"
   email = "xueweiwujxw@outlook.com"
   link = "https://wlanxww.com"
-  avatar = "xueweiwujxw@outlook.com"
+  avatar = "/images/workbench/avatar.webp"
 
 [navigation]
   reverse = false
@@ -72,15 +108,16 @@ collection_navigation = false
   # Windows v8-10 tile color
   # FixIt 0.2.12 | CHANGED Android browser theme color
 no_favicon = false
-  svg_favicon = "/images/avatar.jpeg"
-  tile_color = "#da532c"
+  svg_favicon = "/images/workbench/chip.svg"
+  tile_color = "#101c3b"
 pwa = true
   name = "Wlanxww的博客"
-  mask_color = "#5bbad5"
+  short_name = "Wlanxww"
+  mask_color = "#137482"
 
   [app.theme_color]
-    light = "#f8f8f8"
-    dark = "#252627"
+    light = "#f7f9fc"
+    dark = "#080f24"
 
 # Search config
 [search]
@@ -126,7 +163,7 @@ absolute_url = false
 
   [header.title]
     # URL of the LOGO
-    logo = ""
+    logo = "/images/workbench/chip.svg"
     # title name
     name = "Wlanxww的博客"
     # you can add extra information before the name (HTML format is supported), such as icons
@@ -239,23 +276,16 @@ show_home = false
   # Home page profile
   [home.profile]
     enable = true
-    # Gravatar Email for preferred avatar in home page
-    # URL of avatar shown in home page
-    # FixIt 0.2.17 | NEW identifier of avatar menu link
-    # title shown in home page (HTML format is supported)
-    title = "Wlanxww的博客"
-    # subtitle shown in home page
-    subtitle = "Rust是最棒的! Linux万岁!"
-    # whether to use typeit animation for subtitle
-    typeit = true
-    # whether to show social links
+    only_first_page = true
+    title = "Wlanxww"
+    eyebrow = "FPGA / Embedded Systems"
+    subtitle = "Rust 是最棒的！Linux 万岁！"
     social = true
-    # disclaimer (HTML format is supported)
+    contribution = true
     disclaimer = ""
+    coffee = "不过我觉得……还能再省一拍。"
+
   # Home page posts
-      gravatar_email = "xueweiwujxw@outlook.com"
-      avatar_url = ""
-      avatar_menu = ""
   [home.posts]
     enable = true
     # special amount of posts in each home posts page
@@ -426,7 +456,7 @@ page_views = true
     # Publisher info
     [seo.publisher]
       name = "wlanxww"
-          logo_url = "/images/avatar.jpeg"
+          logo_url = "/android-chrome-512x512.png"
 
 [analytics]
   enable = false
@@ -467,7 +497,7 @@ page_views = true
 object_fit = false
 [gravatar]
   # FixIt 0.2.18 | NEW Depends on the author's email, if the author's email is not set, the local avatar will be used
-  enable = true
+  enable = false
   # Gravatar host, default: "www.gravatar.com"
   host = "cravatar.cn" # ["cravatar.cn", "gravatar.loli.net", ...]
   style = "" # ["", "mp", "identicon", "monsterid", "wavatar", "retro", "blank", "robohash"]
@@ -501,8 +531,8 @@ full_text = true
 # Page config
 [flyfish]
   enable = true
-  light = "#f6f8fa"
-  dark = "#2c484f"
+  light = "#d9e8f4"
+  dark = "#152749"
 
 [git_info]
   # e.g. "https://github.com/hugo-fixit/docs"
@@ -520,7 +550,7 @@ full_text = true
   enable = true
   permalink = "https://github.com/xueweiwujxw/xww_blog"
   title = "在 GitHub 上查看源代码"
-  position = "left" # ["left", "right"]
+  position = "start" # ["start", "end"]
 
 # FixIt 0.2.14 | NEW Gravatar config
 
@@ -533,14 +563,14 @@ full_text = true
 
 [reading_progress]
   enable = true
-  # Available values: ["left", "right"]
-  start = "left"
+  # Available values: ["start", "end"]
+  start = "start"
   # Available values: ["top", "bottom"]
   position = "top"
   reversed = false
-  light = ""
-  dark = ""
-  height = "2px"
+  light = "#007789"
+  dark = "#56dfd3"
+  height = "3px"
 
 # FixIt 0.2.17 | NEW Progress bar in the top during page loading.
 # For more information: https://github.com/CodeByZach/pace
@@ -583,8 +613,8 @@ external_icon = false
     # whether to keep the static table of the contents in front of the post
     # whether to make the table of the contents in the sidebar automatically collapsed
     auto = true
-    # FixIt 0.2.13 | NEW position of TOC ["left", "right"]
-    position = "right"
+    # FixIt 0.2.13 | NEW position of TOC ["start", "end"]
+    position = "end"
   # FixIt 0.2.13 | NEW Display a message at the beginning of an article to warn the reader that its content might be expired
   keep_static = false
   [heading]

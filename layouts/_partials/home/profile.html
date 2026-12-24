@@ -1,0 +1,63 @@
+{{- /* Only the profile is local. FixIt still selects, paginates and renders posts. */ -}}
+{{- $profile := .Site.Params.home.profile -}}
+<div class="home-profile">
+  <div class="workbench">
+    <div class="bench-copy">
+      {{- with $profile.eyebrow -}}
+        <p class="bench-label">
+          <svg width="38" height="14" viewBox="0 0 38 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M0 12h6V2h8v10h9V2h8v10h7"/>
+          </svg>
+          {{ . }}
+        </p>
+      {{- end -}}
+      <h1 class="bench-name">{{ $profile.title | default .Site.Title }}</h1>
+      {{- with $profile.subtitle -}}<p class="bench-subtitle">{{ . }}</p>{{- end -}}
+      {{- if $profile.social -}}
+        <div class="links">
+          {{- $links := slice -}}
+          {{- range $key, $_ := .Site.Params.social -}}
+            {{- with partial "function/get-social-entry.html" $key -}}
+              {{- $links = $links | append . -}}
+            {{- end -}}
+          {{- end -}}
+          {{- range sort $links "Weight" -}}
+            {{- partial "plugin/social.html" . -}}
+          {{- end -}}
+        </div>
+      {{- end -}}
+      {{- with $profile.disclaimer -}}<p class="home-disclaimer">{{ . | safeHTML }}</p>{{- end -}}
+    </div>
+    {{- with $profile.coffee -}}
+      <details class="bench-coffee">
+        <summary aria-label="桌上的美式咖啡" title="美式，不加奶"></summary>
+        <span>{{ . }}</span>
+      </details>
+    {{- end -}}
+  </div>
+  {{- block "custom-profile" . }}{{ end -}}
+</div>
+
+{{- if ne .Site.Params.home.posts.enable false -}}
+  {{- with .Site.Store.Get "mainSectionPages" -}}
+    <div class="feed-head">
+      <h2>
+        <svg width="24" height="21" viewBox="0 0 24 21" aria-hidden="true" shape-rendering="crispEdges">
+          <path fill="#bd662c" d="M0 0h9v2h3v2h10v2h2v13h-2v2H2v-2H0z"/>
+          <path fill="#ffae3d" d="M0 1h9v2h2v2h11v13H0z"/>
+          <path fill="#fff8ce" d="M3 6h18v8H3z"/>
+          <path fill="#ffcf5c" d="M0 10h3V8h21v9h-2v2H2v-2H0z"/>
+        </svg>
+        文章
+      </h2>
+      {{- if ne $profile.contribution false -}}
+        {{- with partial "section/contribution-graph.html" (dict "Page" $ "Pages" .) -}}
+          <details class="writing-calendar">
+            <summary><i class="fa-regular fa-calendar-days" aria-hidden="true"></i> 写作日历</summary>
+            {{ . }}
+          </details>
+        {{- end -}}
+      {{- end -}}
+    </div>
+  {{- end -}}
+{{- end -}}
